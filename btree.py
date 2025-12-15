@@ -46,7 +46,6 @@ class BTree:
         cur_bucket.parent = self.root
         self.root.links.append(cur_bucket)
         for (key, value) in items:
-            visual.add_to_stack(self)
             if len(cur_bucket.keys) >= (3*self.maxdegree)//4:
                 left_bucket = cur_bucket
                 cur_bucket = Bucket(self.maxdegree)
