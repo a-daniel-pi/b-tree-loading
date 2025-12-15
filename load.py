@@ -1,6 +1,6 @@
 # This file handles actually loading the data into memory
 
-import csv
+import csv, hashtable
 
 class DataItem:
     def __init__(self, line):
@@ -17,6 +17,17 @@ class DataItem:
     def __repr__(self):
         return self.movie_name
     
+    def __str__(self):
+        return f"{self.movie_name}\n\
+    Genre: {self.genre}\n\
+    Release Date: {self.release_date}\n\
+    Director: {self.director}\n\
+    Revenue: ${self.revenue}\n\
+    Rating: {self.rating}\n\
+    Duration: {self.duration} minutes\n\
+    Production Company: {self.production_company}\n\
+    Quote: {self.quote}"
+    
 def get_records():
     items = []
     with open('MOCK_DATA.csv') as file:
@@ -27,4 +38,16 @@ def get_records():
     
     return items
 
-print(len(get_records()))
+class Database:
+    records = get_records()
+
+    def __init__(self):
+        self.name_table = hashtable.HashTable(15000)
+        self.director_table = hashtable.HashTable(10000)
+        self.company_table = hashtable.HashTable(10000)
+        self.quote_table = hashtable.HashTable(15000)
+        for item in self.records:
+            self.name_table.add(item, item.movie_name)
+            self.director_table.add(item, item.director)
+            self.company_table.add(item, item.production_company)
+            self.quote_table.add(item, item.quote)

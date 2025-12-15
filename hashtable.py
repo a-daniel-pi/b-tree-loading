@@ -32,13 +32,14 @@ class HashTable:
     def get(self, key):
         index = getHash(key) % self.length
         current = self.ls[index]
-        if current == None:
-            return None
-        while current.next != None:
+        results = []
+        while current != None:
             if current.key == key:
-                return current.item
+                results.append(current.item)
+                current = current.next
             else:
                 current = current.next
+        return results
         
 def getHash(key):
     p = 10067
