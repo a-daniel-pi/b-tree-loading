@@ -1,8 +1,5 @@
 # This is the B tree implementation
 
-#import btree_visualizer
-#from btree_visualizer import DataItem, TreeVisualizer
-
 class DataItem:
     def __init__(self, key, value):
         self.key = key
@@ -39,7 +36,32 @@ class BTree:
         size = curBucket.add(data, None)
         if size >= self.maxdegree:
             self.split_leaf_node(curBucket)
-
+            
+    def bulk_add(self, items):
+        # The BTree must not have any elements inside it
+        # the keys in items must be sorted as well
+        self.root = Bucket(self.maxdegree)
+        self.root.is_leaf = False
+        cur_bucket = Bucket(self.maxdegree)
+        cur_bucket.parent = self.root
+        self.root.links.append(cur_bucket)
+        for (key, value) in items:
+            visual.add_to_stack(self)
+            if len(cur_bucket.keys) >= (3*self.maxdegree)//4:
+                left_bucket = cur_bucket
+                cur_bucket = Bucket(self.maxdegree)
+                cur_bucket.add(DataItem(key, value))
+                cur_bucket.prev = left_bucket
+                left_bucket.next = cur_bucket
+                cur_bucket.parent = left_bucket.parent
+                cur_bucket.parent.links.append(cur_bucket)
+                cur_bucket.parent.keys.append(key)
+                split = len(cur_bucket.parent.keys)
+                if split >= self.maxdegree: 
+                    self.split_internal_node(cur_bucket.parent)
+            else:
+                cur_bucket.add(DataItem(key, value))
+                
     def split_leaf_node(self, bucket): 
         newLeft = Bucket(self.maxdegree)
         newLeft.is_leaf = True
@@ -71,6 +93,7 @@ class BTree:
         newLeft = Bucket(self.maxdegree)
         newLeft.is_leaf = False
         middle = self.maxdegree//2
+        print(middle)
         # fix keys and links
         newLeft.keys = bucket.keys[:middle]
         store = bucket.keys[middle]
@@ -343,4 +366,3 @@ class Bucket:
             return -1
         else:
             return self.keys.pop(target)
-    
