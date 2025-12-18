@@ -1,6 +1,6 @@
 # This file handles actually loading the data into memory
 
-import csv, hashtable
+import csv, hashtable, sorting, btree
 
 class DataItem:
     def __init__(self, line):
@@ -46,8 +46,19 @@ class Database:
         self.director_table = hashtable.HashTable(10000)
         self.company_table = hashtable.HashTable(10000)
         self.quote_table = hashtable.HashTable(15000)
+        self.revenue_tree = btree.BTree(100)
         for item in self.records:
             self.name_table.add(item, item.movie_name)
             self.director_table.add(item, item.director)
             self.company_table.add(item, item.production_company)
             self.quote_table.add(item, item.quote)
+        self.indexed = []
+        
+    def add_index(self, field):
+        records = self.records.copy()
+        if field == 'revenue':
+            sorting.heapSort(records, lambda a, b: a.revenue - b.revenue)
+            for i in range(len(records)):
+                records[i] = (records[i].revenue, records[i])
+            self.revenue_tree.bulk_add(records)
+        

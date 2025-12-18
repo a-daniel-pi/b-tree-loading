@@ -1,35 +1,49 @@
 import load
 
+def get_from_db(db):
+    field = input("field? ")
+    if field=='name':
+        name = input("name? ")
+        results = db.name_table.get(name)
+    elif field=='company':
+        name = input("company? ")
+        results = db.company_table.get(name)
+    elif field=='director':
+        name = input("director? ")
+        results = db.director_table.get(name)
+    elif field=='quote':
+        name = input("quote? ")
+        results = db.quote_table.get(name)
+    elif field=='revenue':
+        start = int(input("min value: "))
+        end = int(input("max value: "))
+        results = db.revenue_tree.select_range(start, end)
+    else:
+        print("Not a valid field")
+        return
+    if results == []:
+        print("No entries found")
+        return
+    for item in results:
+        print(item)
+    print(f"{len(results)} entries found")
+
 def main():
     db = load.Database()
     while True:
         user_input = input("> ")
         if user_input=='get':
-            field = input("field? ")
-            if field=='name':
-                name = input("name? ")
-                results = db.name_table.get(name)
-            elif field=='company':
-                name = input("company? ")
-                results = db.company_table.get(name)
-            elif field=='director':
-                name = input("director? ")
-                results = db.director_table.get(name)
-            elif field=='quote':
-                name = input("quote? ")
-                results = db.quote_table.get(name)
-            else:
-                print("Not a valid field")
-                continue
-            if results == []:
-                print("No entries found")
-                continue
-            for item in results:
-                print(item)
-            print(f"{len(results)} entries found")
-        if user_input=='exit':
+            get_from_db(db)
+        elif user_input=='index':
+            index = input("index? ")
+            db.add_index(index)
+        elif user_input=='range':
+            index
+        elif user_input=='exit':
             print("Bye.")
             break
+        else:
+            print("Unknown command")
 
 if __name__ == '__main__':
     main()

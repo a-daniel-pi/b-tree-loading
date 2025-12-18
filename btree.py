@@ -326,6 +326,36 @@ class BTree:
                 return item
         return -1
     
+    def select_range(self, start, end):
+        curBucket = self.root
+        while not curBucket.is_leaf:
+            # compare key and the values of curBucket.keys
+            targetLink = 0
+            for bucketKey in curBucket.keys:
+                if start < bucketKey: # already too far, do not increment
+                    break
+                targetLink += 1
+            curBucket = curBucket.links[targetLink]
+        index = 0
+        for item in curBucket.keys:
+            if item.key >= start:
+                break
+            index += 1
+        collection = []
+        i = index
+        print(i, len(curBucket.keys))
+        while curBucket.keys[i].key>end:
+            print(i, len(curBucket.keys))
+            collection.append(curBucket.keys[i].value)
+            i += 1
+            if len(curBucket.keys)>=i:
+                curBucket = curBucket.next
+                i = 0
+                if curBucket == None:
+                    break
+                
+        return collection
+    
 class Bucket:
     def __init__(self, maxdegree):
         self.keys = [] # A list of Keys that are used to organize the data
