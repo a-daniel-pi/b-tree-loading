@@ -15,9 +15,17 @@ def get_from_db(db):
         name = input("quote? ")
         results = db.quote_table.get(name)
     elif field=='revenue':
-        start = int(input("min value: "))
-        end = int(input("max value: "))
+        start = float(input("min value: "))
+        end = float(input("max value: "))
         results = db.revenue_tree.select_range(start, end)
+    elif field=='rating':
+        start = float(input("min value: "))
+        end = float(input("max value: "))
+        results = db.rating_tree.select_range(start, end)
+    elif field=='duration':
+        start = float(input("min value: "))
+        end = float(input("max value: "))
+        results = db.duration_tree.select_range(start, end)
     else:
         print("Not a valid field")
         return

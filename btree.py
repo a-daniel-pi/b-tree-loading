@@ -343,12 +343,17 @@ class BTree:
             index += 1
         collection = []
         i = index
-        print(i, len(curBucket.keys))
-        while curBucket.keys[i].key>end:
+        if len(curBucket.keys)>=i:
+            curBucket = curBucket.next
+            i = 0
+            if curBucket == None:
+                return []
+        print(i, len(curBucket.keys), curBucket.keys[i].key)
+        while curBucket.keys[i].key<end:
             print(i, len(curBucket.keys))
             collection.append(curBucket.keys[i].value)
             i += 1
-            if len(curBucket.keys)>=i:
+            if len(curBucket.keys)<=i:
                 curBucket = curBucket.next
                 i = 0
                 if curBucket == None:

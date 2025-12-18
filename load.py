@@ -47,6 +47,8 @@ class Database:
         self.company_table = hashtable.HashTable(10000)
         self.quote_table = hashtable.HashTable(15000)
         self.revenue_tree = btree.BTree(100)
+        self.rating_tree = btree.BTree(100)
+        self.duration_tree = btree.BTree(100)
         for item in self.records:
             self.name_table.add(item, item.movie_name)
             self.director_table.add(item, item.director)
@@ -61,4 +63,14 @@ class Database:
             for i in range(len(records)):
                 records[i] = (records[i].revenue, records[i])
             self.revenue_tree.bulk_add(records)
+        if field == 'duration':
+            sorting.heapSort(records, lambda a, b: a.duration - b.duration)
+            for i in range(len(records)):
+                records[i] = (records[i].duration, records[i])
+            self.duration_tree.bulk_add(records)
+        if field == 'rating':
+            sorting.heapSort(records, lambda a, b: a.rating - b.rating)
+            for i in range(len(records)):
+                records[i] = (records[i].rating, records[i])
+            self.rating_tree.bulk_add(records)
         
