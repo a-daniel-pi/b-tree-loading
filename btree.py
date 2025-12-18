@@ -46,19 +46,22 @@ class BTree:
         cur_bucket.parent = self.root
         self.root.links.append(cur_bucket)
         for (key, value) in items:
+            # Handle new bucket
             if len(cur_bucket.keys) >= (3*self.maxdegree)//4:
                 left_bucket = cur_bucket
                 cur_bucket = Bucket(self.maxdegree)
                 cur_bucket.add(DataItem(key, value))
+                # Add next and prev
                 cur_bucket.prev = left_bucket
                 left_bucket.next = cur_bucket
+                # Fix parents
                 cur_bucket.parent = left_bucket.parent
                 cur_bucket.parent.links.append(cur_bucket)
                 cur_bucket.parent.keys.append(key)
                 split = len(cur_bucket.parent.keys)
-                if split >= self.maxdegree: 
+                if split >= self.maxdegree: # Fix internal nodes if needed
                     self.split_internal_node(cur_bucket.parent)
-            else:
+            else: # Continue existing bucket
                 cur_bucket.add(DataItem(key, value))
                 
     def split_leaf_node(self, bucket): 
@@ -92,7 +95,6 @@ class BTree:
         newLeft = Bucket(self.maxdegree)
         newLeft.is_leaf = False
         middle = self.maxdegree//2
-        print(middle)
         # fix keys and links
         newLeft.keys = bucket.keys[:middle]
         store = bucket.keys[middle]
@@ -343,20 +345,18 @@ class BTree:
             index += 1
         collection = []
         i = index
-        if len(curBucket.keys)>=i:
+        if len(curBucket.keys)>=i: # Make sure we don't start at the end of a bucket
             curBucket = curBucket.next
             i = 0
             if curBucket == None:
                 return []
-        print(i, len(curBucket.keys), curBucket.keys[i].key)
-        while curBucket.keys[i].key<end:
-            print(i, len(curBucket.keys))
+        while curBucket.keys[i].key<end: # Continue until we reach end
             collection.append(curBucket.keys[i].value)
             i += 1
-            if len(curBucket.keys)<=i:
+            if len(curBucket.keys)<=i: # Finished this bucket, go to the next one
                 curBucket = curBucket.next
                 i = 0
-                if curBucket == None:
+                if curBucket == None: # reach the end of the list, quit out
                     break
                 
         return collection

@@ -46,9 +46,9 @@ class Database:
         self.director_table = hashtable.HashTable(10000)
         self.company_table = hashtable.HashTable(10000)
         self.quote_table = hashtable.HashTable(15000)
-        self.revenue_tree = btree.BTree(100)
-        self.rating_tree = btree.BTree(100)
-        self.duration_tree = btree.BTree(100)
+        self.revenue_tree = None
+        self.rating_tree = None
+        self.duration_tree = None
         for item in self.records:
             self.name_table.add(item, item.movie_name)
             self.director_table.add(item, item.director)
@@ -59,18 +59,31 @@ class Database:
     def add_index(self, field):
         records = self.records.copy()
         if field == 'revenue':
+            if self.revenue_tree != None:
+                print("Already indexed")
+                return
+            self.revenue_tree = btree.BTree(100)
             sorting.heapSort(records, lambda a, b: a.revenue - b.revenue)
             for i in range(len(records)):
                 records[i] = (records[i].revenue, records[i])
             self.revenue_tree.bulk_add(records)
-        if field == 'duration':
+        elif field == 'duration':
+            if self.duration_tree != None:
+                print("Already indexed")
+                return
+            self.duration_tree = btree.BTree(100)
             sorting.heapSort(records, lambda a, b: a.duration - b.duration)
             for i in range(len(records)):
                 records[i] = (records[i].duration, records[i])
             self.duration_tree.bulk_add(records)
-        if field == 'rating':
+        elif field == 'rating':
+            if self.rating_tree != None:
+                print("Already indexed")
+                return
+            self.rating_tree = btree.BTree(100)
             sorting.heapSort(records, lambda a, b: a.rating - b.rating)
             for i in range(len(records)):
                 records[i] = (records[i].rating, records[i])
             self.rating_tree.bulk_add(records)
-        
+        else:
+            print("Not an indexable field")

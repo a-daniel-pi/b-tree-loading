@@ -15,14 +15,23 @@ def get_from_db(db):
         name = input("quote? ")
         results = db.quote_table.get(name)
     elif field=='revenue':
+        if db.revenue_tree == None:
+            print("This field needs to be indexed first")
+            return
         start = float(input("min value: "))
         end = float(input("max value: "))
         results = db.revenue_tree.select_range(start, end)
     elif field=='rating':
+        if db.rating_tree == None:
+            print("This field needs to be indexed first")
+            return
         start = float(input("min value: "))
         end = float(input("max value: "))
         results = db.rating_tree.select_range(start, end)
     elif field=='duration':
+        if db.duration_tree == None:
+            print("This field needs to be indexed first")
+            return
         start = float(input("min value: "))
         end = float(input("max value: "))
         results = db.duration_tree.select_range(start, end)
@@ -45,8 +54,6 @@ def main():
         elif user_input=='index':
             index = input("index? ")
             db.add_index(index)
-        elif user_input=='range':
-            index
         elif user_input=='exit':
             print("Bye.")
             break
